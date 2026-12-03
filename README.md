@@ -1,16 +1,15 @@
-# Pin Studio (Render)
+# Pin Studio v1 (no database)
 
-One Node web service: serves the page (public/index.html) and a small /api/generate proxy that keeps your Anthropic API key private.
+Express service: serves public/index.html and two relays (/api/text, /api/image). No accounts, no database. History lives in each visitor's browser (IndexedDB, 24 hours).
 
-## Deploy
-1. Create a GitHub repo and push these files (server.js, package.json, public/, README.md).
-2. render.com > New > Web Service > pick the repo.
-3. Runtime: Node. Build command: `npm install`. Start command: `npm start`. Instance type: Free.
-4. Environment > add `ANTHROPIC_API_KEY` = your key from console.anthropic.com.
-   Optional: `ANTHROPIC_MODEL` (default claude-sonnet-5-5), `HOURLY_LIMIT_PER_IP` (default 20).
-5. Deploy. Your link will be https://<name>.onrender.com
+## Deploy on Render
+1. Push these files to a GitHub repo.
+2. render.com > New > Web Service > pick the repo. Runtime Node, Build `npm install`, Start `npm start`, Free instance.
+3. Environment variables:
+   - `GEMINI_API_KEY` (free key from aistudio.google.com) for text. Or `ANTHROPIC_API_KEY`.
+   - Optional: `GEMINI_MODEL`, `TEXT_LIMIT_PER_HOUR` (40), `IMAGE_LIMIT_PER_HOUR` (60 per visitor).
+   - Images use Pollinations (keyless). If its endpoint or model changes, set `IMAGE_BASE`, `IMAGE_MODEL`, `IMAGE_API_KEY`.
+4. Deploy. If the AI background fails, the app falls back to a gradient so pins still work.
 
-## Notes
-- Every AI click spends your Anthropic credits. The per-IP hourly limit helps; also set a spend limit in the Anthropic console.
-- Free Render web services sleep when idle, so the first visit can take ~30 seconds.
-- Test locally: `npm install && ANTHROPIC_API_KEY=sk-... npm start`, then open http://localhost:3000
+## Local test
+npm install && GEMINI_API_KEY=your_key npm start  (open http://localhost:3000)
